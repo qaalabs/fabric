@@ -18,7 +18,7 @@ This lab will take approximately **30** minutes to complete.
 
 ### Step 2: Create a workspace
 
-- Before working with data in Fabric, you need to create a workspace with the Fabric trial enabled.
+- Before working with data in Fabric, you need to create a workspace.
 
 ### Step 3: Create an eventhouse
 

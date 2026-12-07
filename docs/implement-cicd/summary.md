@@ -16,7 +16,7 @@ This lab takes approximately **20** minutes to complete.
 
 ### Step 2: Create a workspace
 
-- Create three workspaces with the Fabric trial enabled.
+- Create three workspaces.
 
 ### Step 3: Create a deployment pipeline
 

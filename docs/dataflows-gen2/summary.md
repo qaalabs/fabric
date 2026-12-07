@@ -1,6 +1,6 @@
 # Create and use Dataflows (Gen2) in Microsoft Fabric
 
-In Microsoft Fabric, Dataflows (Gen2) connect to various data sources and perform transformations in Power Query Online. They can then be used in Data Pipelines to ingest data into a lakehouse or other analytical store, or to define a dataset for a Power BI report.
+In Microsoft Fabric, Dataflows (Gen2) connect to various data sources and perform transformations in Power Query Online. They can then be used in pipelines to ingest data into a lakehouse or other analytical store, or to define a dataset for a Power BI report.
 
 This lab is designed to introduce the different elements of Dataflows (Gen2), and not create a complex solution that may exist in an enterprise. 
 
@@ -18,7 +18,7 @@ In this lab, you will sign in to Microsoft Fabric using the email and password f
 
 ### Step 2: Create a workspace
 
-Before working with data in Fabric, you need to create a workspace with the Fabric trial enabled.
+Before working with data in Fabric, you need to create a workspace.
 
 ### Step 3: Create a lakehouse
 
@@ -38,7 +38,11 @@ The next step is to define a destination for your transformed data. This will be
 
 ### Step 7: Add a dataflow to a pipeline
 
-You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process. Pipelines can be created in a few different experiences, including Data Factory experience.
+You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process.
+
+### Step 8: Check the row count
+
+Use the SQL analytics endpoint to count the rows your dataflow loaded into the **orders** table, and see how the **Append** setting adds rows each time the dataflow runs.
 
 ---
 

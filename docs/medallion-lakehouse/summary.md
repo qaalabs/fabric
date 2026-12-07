@@ -16,7 +16,7 @@ For this lab, you must sign in to Microsoft Fabric using the email and password 
 
 ### Step 2: Create a workspace
 
-Before working with data in Fabric, create a workspace with the Fabric trial enabled.
+Before working with data in Fabric, create a workspace.
 
 ### Step 3: Create a lakehouse and upload data to bronze layer
 

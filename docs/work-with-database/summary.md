@@ -16,7 +16,7 @@ In this lab, you will sign in to Microsoft Fabric using the email and password f
 
 ### Step 2: Create a workspace
 
-Before working with data in Fabric, you need to create a workspace with the Fabric trial enabled.
+Before working with data in Fabric, you need to create a workspace.
 
 ### Step 3: Create a SQL database with sample data
 
