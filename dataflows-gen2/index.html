@@ -270,8 +270,6 @@
       
         
       
-        
-      
     
     
     
@@ -1441,106 +1439,6 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../secure-data-access/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Secure Data Access
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_12">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Secure Data Access
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../secure-data-access/summary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Summary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_13">
-        
-          
-          <div class="md-nav__link md-nav__container">
             <a href="../work-with-database/" class="md-nav__link ">
               
   
@@ -1559,14 +1457,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_13">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1637,7 +1535,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_14">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_13">
         
           
           <div class="md-nav__link md-nav__container">
@@ -1659,14 +1557,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1932,13 +1830,17 @@
 </li>
 </ol>
 <h2 id="step-6-add-a-dataflow-to-a-pipeline">Step 6: Add a dataflow to a pipeline</h2>
-<p>You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process. Pipelines can be created from your workspace by selecting <strong>+ New item</strong> &gt; <strong>Data pipeline</strong>.</p>
+<p>You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process.</p>
+<p>Pipelines can be created from your workspace by selecting: <strong>+ New item</strong> &gt; <strong>Pipeline</strong></p>
 <div class="admonition note">
 <p class="admonition-title">You now need to add the pipeline to your workspace.</p>
 </div>
 <ol>
 <li>
 <p>From your Fabric-enabled workspace, select <strong>+ New item &gt; Pipeline</strong></p>
+<div class="admonition tip">
+<p class="admonition-title">If you can't see <strong>Pipeline</strong> in the list, type <code>pipeline</code> into the search box at the top of the <strong>New item</strong> pane.</p>
+</div>
 <ul>
 <li>When prompted, create a new pipeline named: <strong>Load data</strong></li>
 </ul>
@@ -1996,6 +1898,29 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/05-pbid-dataflow-connectors.png" data-desc-position="bottom"><img alt="Power BI data source connectors" src="../img/05-pbid-dataflow-connectors.png" width="350"></a></p>
 </div>
 </details>
+<h2 id="step-7-check-the-row-count">Step 7: Check the row count</h2>
+<p>You can use the SQL analytics endpoint to check how many rows your dataflow loaded into the <strong>orders</strong> table.</p>
+<ol>
+<li>
+<p>At the top-right of the Lakehouse page, select <strong>Analyze data with</strong> and choose <strong>SQL analytics endpoint</strong>.</p>
+<ul>
+<li>Then wait a short time until the SQL analytics endpoint for your lakehouse opens in a visual interface from which you can query its tables.</li>
+</ul>
+</li>
+<li>
+<p>Use the <strong>New SQL query</strong> button to open a new query editor, and enter the following SQL query:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">row_count</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</code></pre></div>
+</li>
+<li>
+<p>Use the <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7z"></path></svg></span> <strong>Run</strong> button to run the query and view the result.</p>
+<div class="admonition info">
+<p class="admonition-title">The source file <code>orders.csv</code> contains <strong>542</strong> rows.</p>
+<p>You set the data destination to <strong>Append</strong>, and the dataflow has run twice: once when you selected <strong>Save &amp; run</strong>, and again when the pipeline ran. Each run adds another copy of the rows to the table, so you should see at least <strong>1084</strong> rows. If you ran the dataflow or pipeline more times, the count will be higher.</p>
+</div>
+</li>
+</ol>
 <hr>
 <h2 id="summary">Summary</h2>
 <p>In this exercise, you used a dataflow in Microsoft Fabric to extract, transform, and load data.</p>
