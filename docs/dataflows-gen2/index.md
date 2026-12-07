@@ -23,6 +23,7 @@ Before working with data in Fabric, you need to create a workspace.
     !!! abstract ""
         ![Empty workspace in Fabric.](../img/new-workspace.png)
 
+
 ## Step 2: Create a lakehouse
 
 Now that you have a workspace, it's time to create a data lakehouse into which you'll ingest data.
@@ -46,6 +47,7 @@ Now that you have a workspace, it's time to create a data lakehouse into which y
     - The **Files** folder contains data files in the OneLake storage for the lakehouse that aren't associated with managed delta tables. You can also create shortcuts in this folder to reference data that is stored externally.
 
 Currently, there are no tables or files in this lakehouse.
+
 
 ## Step 3: Create a Dataflow (Gen2) to ingest data
 
@@ -76,6 +78,7 @@ Now that you have a lakehouse, you need to ingest some data into it. One way to 
 
     !!! abstract ""
         ![Query in the Power Query editor.](../img/05-power-query.png)
+
 
 ## Step 4: Transform the data using Power Query
 
@@ -116,6 +119,7 @@ You can now transform the data. In this lab we will add a column using a custom 
 
     !!! abstract ""
         ![OrderData column type.](../img/05-order-date-column.png)
+
 
 ## Step 5: Add data destination for Dataflow
 
@@ -161,13 +165,18 @@ The next step is to define a destination for your transformed data. This will be
 
 7. On the toolbar ribbon, select the **Home** tab. Then select **Save & run** and wait for the **Dataflow 1** dataflow to be created in your workspace.
 
+
 ## Step 6: Add a dataflow to a pipeline
 
-You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process. Pipelines can be created from your workspace by selecting **+ New item** > **Data pipeline**.
+You can include a dataflow as an activity in a pipeline. Pipelines are used to orchestrate data ingestion and processing activities, enabling you to combine dataflows with other kinds of operation in a single, scheduled process.
+
+Pipelines can be created from your workspace by selecting: **+ New item** > **Pipeline**
 
 !!! note "You now need to add the pipeline to your workspace."
 
 1. From your Fabric-enabled workspace, select **+ New item > Pipeline**
+
+    !!! tip "If you can't see **Pipeline** in the list, type `pipeline` into the search box at the top of the **New item** pane."
 
     - When prompted, create a new pipeline named: **Load data**
 
@@ -212,6 +221,27 @@ You can include a dataflow as an activity in a pipeline. Pipelines are used to o
 
     !!! abstract ""
         ![Power BI data source connectors](../img/05-pbid-dataflow-connectors.png){ width="350" }
+
+
+## Step 7: Check the row count
+
+You can use the SQL analytics endpoint to check how many rows your dataflow loaded into the **orders** table.
+
+1. At the top-right of the Lakehouse page, select **Analyze data with** and choose **SQL analytics endpoint**.
+
+    - Then wait a short time until the SQL analytics endpoint for your lakehouse opens in a visual interface from which you can query its tables.
+
+2. Use the **New SQL query** button to open a new query editor, and enter the following SQL query:
+
+    ```sql
+    SELECT COUNT(*) AS row_count
+    FROM dbo.orders;
+    ```
+
+3. Use the :material-play: **Run** button to run the query and view the result.
+
+    !!! info "The source file `orders.csv` contains **542** rows."
+        You set the data destination to **Append**, and the dataflow has run twice: once when you selected **Save & run**, and again when the pipeline ran. Each run adds another copy of the rows to the table, so you should see at least **1084** rows. If you ran the dataflow or pipeline more times, the count will be higher.
 
 ---
 
