@@ -1666,7 +1666,8 @@
 </li>
 </ol>
 <h2 id="step-2-create-an-activator">Step 2: Create an Activator</h2>
-<p>In this lab, you'll use the Activator in Fabric to create triggers based on data changes. Fabric's Activator conveniently provides a sample dataset that you can use to explore the Activator's capabilities. You'll use this sample data to analyze some real-time data streaming and create a trigger to send an email out when a condition is met.</p>
+<p>In this scenario, you're a data analyst for a shared bicycle service. You're responsible for monitoring bicycle stations across all available streets. Riders need both bicycles to hire and empty docks where they can return bicycles.</p>
+<p>You want to create an alert that emails the operations team when a station on <em>Allington Street</em> has no empty docks, so the team can redistribute bicycles. For this lab, you'll send notifications to yourself rather than to an operations team.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
@@ -1690,61 +1691,90 @@
 <div class="admonition abstract">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-home-screen.png" data-desc-position="bottom"><img alt="Screenshot of the Activator Home screen." src="../img/11-activator-home-screen.png"></a></p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">On a real production environment, you would use your own data. However, for this lab, you use the sample data provided by Activator.</p>
+</li>
+<li>
+<p>Select the dropdown beside the current Activator name in the upper-left corner</p>
+<ul>
+<li>Change the name to: <code>Bikes Management Activator</code></li>
+</ul>
+<div class="admonition abstract">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-reflex-home-screen.png" data-desc-position="bottom"><img alt="Screenshot of the renamed Activator." src="../img/11-activator-reflex-home-screen.png"></a></p>
 </div>
 </li>
 <li>
-<p>Select the <strong>Try sample</strong> tile to populate your activator with sample data.</p>
-<ul>
-<li>By default, the Activator is created with the name <code>Activator YYYY-MM-DD hh:mm:ss</code></li>
-<li>Since you may have multiple activators in your workspace, you should change the default name to a more descriptive one.</li>
-</ul>
-</li>
-<li>
-<p>Select the pulldown besides the current Activator name on the upper left-hand corner</p>
-<ul>
-<li>Change the name to: <code>Contoso Shipping Activator</code></li>
-</ul>
-<div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-reflex-home-screen.png" data-desc-position="bottom"><img alt="Screenshot of the Activator home screen." src="../img/11-activator-reflex-home-screen.png"></a></p>
+<p>Select <strong>Try sample</strong> and follow the guided prompts to enable the sample data.</p>
+<div class="admonition tip">
+<p class="admonition-title">In a real production environment, you would connect your own data. However, for this lab, you use the sample data provided by Activator.</p>
 </div>
 </li>
 </ol>
 <div class="admonition success">
-<p class="admonition-title">Our Activator project is now created and we can start navigating through its objects, properties and rules.</p>
+<p class="admonition-title">Your Activator is now populated with sample objects, properties and rules.</p>
 </div>
 <h2 id="step-3-get-familiar-with-the-activator-home-screen">Step 3: Get familiar with the Activator home screen</h2>
 <p>Let's explore the eventstream data this sample is built on.</p>
 <ol>
 <li>
-<p>In the <strong>Explorer</strong> pane, scroll down and select the <strong>Package delivery events</strong> stream.</p>
-<p>These events show the real-time status of packages that are in the process of being delivered.</p>
-<div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-event-details.png" data-desc-position="bottom"><img alt="Screenshot of the Event details live table." src="../img/11-activator-event-details.png"></a></p>
-</div>
+<p>In the <strong>Explorer</strong> pane, scroll down and select the <strong>Bicycle readings</strong> stream.</p>
+<p>These events show real-time readings from bicycle stations, also called <em>bikepoints</em>, across all available streets, including the numbers of bicycles and empty docks.</p>
 </li>
 <li>
 <p>Review the data in the <strong>Event details</strong> live table. Each data point contains information about incoming events. You might have to scroll to see it all.</p>
-<p>The <strong>Explorer</strong> pane displays objects that use data from eventstreams. These objects have properties from which rules can be created. In this example, <strong>Package</strong> is the object created from the <strong>Package delivery events</strong> eventstream.</p>
-</li>
-<li>
-<p>In the <strong>Explorer</strong> pane, under the <strong>Temperature</strong> property, select the rule <strong>Too hot for medicine</strong>.</p>
-</li>
-<li>
-<p>In the <strong>Definition</strong> pane, review how the rule works. In the <strong>Monitor</strong> section, the <strong>Temperature</strong> property is selected as attribute being monitored. The temperature values come from the Temperature column in the <strong>Event details</strong> table that we saw earlier in the eventstream. </p>
+<p>Find the following fields, which you'll use later in the lab:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BikepointID</strong></td>
+<td>Unique identifier for a bicycle station. Multiple readings can belong to the same station.</td>
+</tr>
+<tr>
+<td><strong>No_Bikes</strong></td>
+<td>Number of bicycles available at the station.</td>
+</tr>
+<tr>
+<td><strong>No_Empty_Docks</strong></td>
+<td>Number of empty docks available for returning bicycles.</td>
+</tr>
+<tr>
+<td><strong>Street</strong></td>
+<td>Street where the station is located.</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-temperature-rule.png" data-desc-position="bottom"><img alt="Screenshot of the temperature rule." src="../img/11-activator-temperature-rule.png"></a> </p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-event-details.png" data-desc-position="bottom"><img alt="Screenshot of bicycle station event details." src="../img/11-activator-event-details.png"></a></p>
 </div>
 </li>
 <li>
-<p>In the <strong>Condition</strong> section, you see the rule condition to monitor temperatures that are higher than 20 degrees Celsius.</p>
+<p>In the <strong>Explorer</strong> pane, select the <strong>Station readings</strong> object.</p>
+<ul>
+<li>Notice that its events are grouped by <strong>BikepointID</strong>.</li>
+<li>Objects use this identifier to associate incoming readings with the correct station, and expose properties that rules can monitor.</li>
+</ul>
 </li>
 <li>
-<p>In the <strong>Property filter</strong> section, you see a customized filter that ensures our rule applies only to packages containing medicine. In the eventstream table, the rule looks at the column named <strong>SpecialCare</strong>, here represented as the property <em>Special care contents</em>. In the <em>Special care contents</em> property, some of the packages have a value of Medicine.</p>
+<p>Under <strong>No_Empty_Docks</strong>, select the sample rule <strong>No empty docks (Email)</strong> or the corresponding Teams rule.</p>
 </li>
 <li>
-<p>Lastly, we have the <strong>Action</strong> section. Our rule is set to send a Teams message if the condition is met. You can also set it to send an email instead.</p>
+<p>In the <strong>Definition</strong> pane, review how the rule works:</p>
+<ul>
+<li><strong>Monitor</strong> uses the <strong>No_Empty_Docks</strong> property from the incoming readings.</li>
+<li><strong>Condition</strong> checks whether the number of empty docks <strong>Is less than</strong> <code>1</code>.</li>
+<li><strong>Property filter</strong> shows any filters configured for the selected rule. The underlying sample contains stations across all available streets.</li>
+<li><strong>Action</strong> sends an email or Teams message, depending on the selected rule.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><strong>No_Empty_Docks</strong> less than <code>1</code> means there is nowhere to return a bicycle. <strong>No_Bikes</strong> less than <code>1</code> means there are no bicycles to hire. These are different operational problems.</p>
+</div>
+<div class="admonition abstract">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-temperature-rule.png" data-desc-position="bottom"><img alt="Screenshot of the sample no-empty-docks rule." src="../img/11-activator-temperature-rule.png"></a></p>
+</div>
 </li>
 <li>
 <p>Select the action type that you prefer, verify that you are the recipient, and then select <strong>Send me a test action</strong>.</p>
@@ -1755,108 +1785,114 @@
 </li>
 </ol>
 <h2 id="step-4-create-an-object">Step 4: Create an object</h2>
-<p>In a real world scenario, there might not be a need to create a new object for this eventstream since the Activator sample already includes an object called <em>Package</em>. But for this lab, we create a new object to demonstrate how to create one. </p>
-<p>Let's create a new object called <em>Redmond Packages</em>.</p>
+<p>The sample already includes station objects. For this lab, you'll create a separate object called <em>Bicycle stations</em> to practice assigning an identifier and selecting properties.</p>
 <ol>
 <li>
-<p>Select the <strong>Package delivery events</strong> eventstream, and then select <strong>New object</strong> on the ribbon.</p>
+<p>Select the <strong>Bicycle readings</strong> stream, and then select <strong>New object</strong> on the ribbon.</p>
 </li>
 <li>
 <p>In the <strong>Build object</strong> pane to the right, enter the following values:</p>
 <ul>
-<li><strong>Object name</strong>: <code>Redmond Packages</code></li>
-<li><strong>Unique Identifier</strong>: <strong>PackageId</strong></li>
-<li><strong>Properties</strong>: <strong>City</strong>, <strong>ColdChainType</strong>, <strong>SpecialCare</strong>, <strong>Temperature</strong></li>
+<li><strong>Object name</strong>: <code>Bicycle stations</code></li>
+<li><strong>Unique Identifier</strong>: <strong>BikepointID</strong></li>
+<li><strong>Properties</strong>: <strong>No_Bikes</strong>, <strong>No_Empty_Docks</strong>, <strong>Street</strong></li>
 </ul>
+<div class="admonition abstract">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-build-object.png" data-desc-position="bottom"><img alt="Screenshot of the Bicycle stations Build object pane." src="../img/11-activator-build-object.png"></a></p>
+</div>
 </li>
 <li>
 <p>Select <strong>Create</strong>.</p>
-<div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-build-object.png" data-desc-position="bottom"><img alt="Screenshot of the Activator Build object pane." src="../img/11-activator-build-object.png"></a></p>
-</div>
 </li>
 </ol>
-<p>In the <strong>Explorer</strong> pane, a new object called <strong>Redmond Packages</strong> has been added.</p>
+<p>In the <strong>Explorer</strong> pane, a new object called <strong>Bicycle stations</strong> has been added, containing readings for stations across all available streets. You'll apply a street filter in the rule.</p>
 <h2 id="step-5-create-a-rule">Step 5: Create a rule</h2>
-<p>Let's review what you want your rule to do:</p>
-<ul>
-<li>You want to create an alert rule that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold. The ideal temperature should be below 20 degrees.</li>
-</ul>
-<p>Since the Package object already contains a similar rule, you'll create one specifically for the packages shipped to the city of Redmond.</p>
+<p>Your rule should send an email when a station on <strong>Allington Street</strong> has <strong>no empty docks</strong>. You'll monitor the dock count, then add a property filter so that readings from other streets don't trigger the alert.</p>
 <ol>
 <li>
-<p>Select the <strong>Temperature</strong> property within the <em>Redmond Packages</em> object and select the <strong>New Rule</strong> button on the ribbon, if not already selected.</p>
+<p>Select the <strong>No_Empty_Docks</strong> property within the <em>Bicycle stations</em> object and select <strong>New rule</strong> on the ribbon.</p>
 </li>
 <li>
-<p>In the <strong>Create rule</strong> pane, enter the following values:</p>
+<p>In the rule's <strong>Definition</strong> pane, enter the following values:</p>
 <ul>
-<li><strong>Condition</strong>: Increases above</li>
-<li><strong>Value</strong>: <code>20</code></li>
+<li><strong>Monitor</strong>: <strong>No_Empty_Docks</strong>, without summarization</li>
+<li><strong>Condition</strong>: <strong>Numeric state</strong> &gt; <strong>Is less than</strong></li>
+<li><strong>Value</strong>: <code>1</code></li>
 <li><strong>Occurrence</strong>: Every time the condition is met</li>
-<li><strong>Action</strong>: Send me an email</li>
+<li><strong>Action</strong>: Send email</li>
 </ul>
-</li>
-<li>
-<p>Select <strong>Create</strong>.</p>
-<div class="admonition success">
-<p class="admonition-title">A new rule is created with the default name of <em>Temperature alert</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">If a <strong>Create rule</strong> pane appears first, enter the condition and email action there, then select <strong>Create</strong> (not <strong>Create and Start</strong>) to open the full definition.</p>
 </div>
 </li>
 <li>
-<p>Change the name to <strong><em>Medicine temp out of range</em></strong> by selecting the pencil icon next to the rule's name in the middle pane.</p>
+<p>Select <strong>Save</strong> (or <strong>Create</strong>, if shown).</p>
+</li>
+<li>
+<p>Change the name to <strong><em>Allington Street - no empty docks</em></strong> by selecting the pencil icon next to the rule's name in the middle pane.</p>
 <div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-new-rule.png" data-desc-position="bottom"><img alt="Screenshot of the Activator new rule." src="../img/11-activator-new-rule.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-new-rule.png" data-desc-position="bottom"><img alt="Screenshot of the new no-empty-docks rule." src="../img/11-activator-new-rule.png"></a></p>
+</div>
+<div class="admonition info">
+<p class="admonition-title"><strong>Is less than</strong> checks each reading's current state. Unlike <strong>Decreases below</strong>, it doesn't require a previous reading above the threshold.</p>
 </div>
 </li>
 </ol>
-<h2 id="step-6-add-filters-to-the-rule">Step 6: Add filters to the rule</h2>
-<p>So far you've defined the property and condition you want the rule to fire on, but that still doesn't include all the parameters you need. You still need to make sure that the trigger only fires for the <em>city</em> of <strong>Redmond</strong> and for the <em>special care</em> type of <strong>Medicine</strong>.</p>
-<p>Let's go ahead and add a couple of filters for those conditions.  </p>
+<h2 id="step-6-add-a-filter-to-the-rule">Step 6: Add a filter to the rule</h2>
+<p>So far you've defined the property and condition you want the rule to fire on, but the rule still applies to every street. You need to make sure it only fires for stations on <strong>Allington Street</strong>.</p>
 <ol>
 <li>
-<p>In the <strong>Definition</strong> pane, expand the <strong>Property filter</strong> section.</p>
+<p>In the <strong>Definition</strong> pane, expand the <strong>Property filter</strong> section and select <strong>Add filter</strong> if needed.</p>
 </li>
 <li>
-<p>In the <strong>Filter 1</strong> box, set the attribute to <strong>City</strong>, set the operation to <strong>Is equal to</strong>, and select <strong>Redmond</strong> as the value.</p>
-</li>
-<li>
-<p>Select <strong>Add filter</strong>, then add a new filter with the <strong>SpecialCare</strong> attribute, set it to <strong>Is equal to</strong> and enter <strong>Medicine</strong> as the value.</p>
-</li>
-<li>
-<p>Let's add one more filter just to make sure that the medicine is refrigerated.</p>
+<p>Set <strong>Attribute</strong> to <strong>Street</strong>, <strong>Operation</strong> to <strong>Is equal to</strong>, and <strong>Value</strong> to <code>Allington Street</code>.</p>
 <ul>
-<li>Select the <strong>Add filter</strong> button</li>
-<li>Set the <strong>ColdChainType</strong> attribute to <strong>Is equal to</strong> and enter <strong>Refrigerated</strong> as the value.</li>
+<li>Use the value exactly as it appears in the incoming readings.</li>
+<li>No other filter is needed: the street filter picks the stations, and the condition detects the lack of empty docks. Both must be true for the rule to fire.</li>
 </ul>
 <div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-rule-filters.png" data-desc-position="bottom"><img alt="Screenshot of the Activator rule with filters set." src="../img/11-activator-rule-filters.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-rule-filters.png" data-desc-position="bottom"><img alt="Screenshot of the Allington Street rule filter." src="../img/11-activator-rule-filters.png"></a></p>
 </div>
 </li>
 </ol>
 <h2 id="step-7-add-an-action-to-the-rule">Step 7: Add an action to the rule</h2>
-<p>You're almost there! You just need to define what action you want to take when the trigger fires. In this case, you want to send an email to the shipping department.</p>
+<p>You're almost there! You just need to define what action you want to take when the rule fires. In this case, you want to send an email to the operations team.</p>
 <ol>
 <li>
 <p>In the <strong>Action</strong> section, enter the following values:</p>
 <ul>
-<li><strong>Type</strong>: Email</li>
-<li><strong>To</strong>: Your current user account should be selected by default, which should be fine for this lab.</li>
-<li><strong>Subject</strong>: <em>Redmond Medical Package outside acceptable temperature range</em></li>
-<li><strong>Headline</strong>: <em>Temperature too high</em></li>
-<li><strong>Context</strong>: Select the <em>Temperature</em> property from the checkbox list.</li>
+<li><strong>Select action</strong>: Send email</li>
+<li><strong>To</strong>: Your current user account only.</li>
+<li><strong>Subject</strong>: <em>Allington Street bicycle station has no empty docks</em></li>
+<li><strong>Headline</strong>: <em>Redistribute bicycles to free up docks</em></li>
+<li><strong>Message</strong>: <em>A station on Allington Street has no empty docks for bicycle returns. Please check the station and arrange redistribution.</em></li>
+<li><strong>Context</strong>: Select <strong>Street</strong>, <strong>No_Empty_Docks</strong> and <strong>No_Bikes</strong>. Include <strong>BikepointID</strong> if it is available in the list, so the operations team can identify the station.</li>
 </ul>
 <div class="admonition abstract">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-define-action.png" data-desc-position="bottom"><img alt="Screenshot of the Activator define action." src="../img/11-activator-define-action.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/11-activator-define-action.png" data-desc-position="bottom"><img alt="Screenshot of the bicycle station email action." src="../img/11-activator-define-action.png"></a></p>
 </div>
 </li>
 <li>
-<p>Select <strong>Save and start</strong>.</p>
-<p>You have now created and started a rule in your Activator. The rule should trigger several times every hour.</p>
+<p>Select <strong>Save</strong>, then <strong>Send me a test action</strong>.</p>
 </li>
 <li>
-<p>Once you have verified that the rule works, you can turn it off using the <strong>Stop</strong> button on the ribbon.</p>
+<p>Select <strong>Save and start</strong>, or <strong>Start</strong> on the ribbon if the changes are already saved.</p>
+<p>You have now started your rule. It fires for each incoming reading where <strong>No_Empty_Docks</strong> is less than <code>1</code> and <strong>Street</strong> is <strong>Allington Street</strong>, so repeated qualifying readings can produce repeated alerts.</p>
+</li>
+<li>
+<p>Select the rule's <strong>History</strong> tab to see any live activations.</p>
+<ul>
+<li>If no qualifying readings arrive during the lab, the rule might not fire. That's expected - don't remove the filter or change the condition just to force an alert.</li>
+</ul>
+</li>
+<li>
+<p>When you've finished observing the rule, select <strong>Stop</strong> on the ribbon.</p>
 </li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Optional extension</p>
+<p>Create a second rule on <strong>No_Bikes</strong> with <strong>Is less than</strong> <code>1</code> and the same street filter. Give it a distinct name and a message asking the operations team to replenish bicycles. This monitors bicycle availability rather than return capacity. Stop the rule when you're finished.</p>
+</div>
 <hr>
 <h2 id="summary">Summary</h2>
 <p>In this exercise, you have created an Activator with an alert rule. You should now be familiar with the Activator interface and how to create objects, properties, and rules.</p>

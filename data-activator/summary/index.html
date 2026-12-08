@@ -1717,7 +1717,7 @@
 
 
 <h1 id="use-activator-in-fabric">Use Activator in Fabric</h1>
-<p>Activator in Microsoft Fabric takes action based on what’s happening in your data. An Activator lets you monitor your data and create triggers to react to your data changes.</p>
+<p>Activator in Microsoft Fabric takes action based on what's happening in your data. An Activator lets you monitor your data and create rules to react to your data changes.</p>
 <p>This lab takes approximately <strong>30</strong> minutes to complete.</p>
 <div class="admonition info">
 <p class="admonition-title">For this lab you need to navigate to QA Platform and login using the credentials provided</p>
@@ -1726,7 +1726,7 @@
 <p class="admonition-title">It is important that you use an incognito/private mode browser tab and not your work or personal Microsoft login</p>
 </div>
 <h2 id="scenario">Scenario</h2>
-<p>In this scenario, you’re a data analyst for a company that sells and ships a range of products. You’re responsible for the data of all shipments and sales to the city of Redmond. You want to create an alert rule that monitors the packages that are out for delivery. One category of products you ship is medical prescriptions that need to be refrigerated at a particular temperature during transit. You want to create an alert that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold. The ideal temperature should be between 33 degrees and 41 degrees. Since the Activator events already contain a similar trigger, you create one specifically for the packages shipped to the city of Redmond. </p>
+<p>In this scenario, you're a data analyst for a shared bicycle service. You're responsible for monitoring bicycle stations across all available streets. Riders need both bicycles to hire and empty docks where they can return bicycles. You want to create an alert that emails the operations team when a station on Allington Street has no empty docks, so the team can redistribute bicycles. The Activator sample already contains similar rules, so you'll explore a sample rule, then create your own object and a street-specific alert.</p>
 <h2 id="overview">Overview</h2>
 <h3 id="step-1-access-microsoft-fabric">Step 1: Access Microsoft Fabric</h3>
 <ul>
@@ -1742,23 +1742,23 @@
 </ul>
 <h3 id="step-4-get-familiar-with-the-activator-home-screen">Step 4: Get familiar with the Activator home screen</h3>
 <ul>
-<li>Explore the eventstream data this sample is built on.</li>
+<li>Explore the bicycle station readings this sample is built on, and review a sample rule.</li>
 </ul>
 <h3 id="step-5-create-an-object">Step 5: Create an object</h3>
 <ul>
-<li>Create a new object called <em>Redmond Packages</em>.</li>
+<li>Create a new object called <em>Bicycle stations</em>.</li>
 </ul>
 <h3 id="step-6-create-a-rule">Step 6: Create a rule</h3>
 <ul>
-<li>Create an alert rule that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold.</li>
+<li>Create an alert rule that fires when a bicycle station has no empty docks.</li>
 </ul>
-<h3 id="step-7-add-filters-to-the-rule">Step 7: Add filters to the rule</h3>
+<h3 id="step-7-add-a-filter-to-the-rule">Step 7: Add a filter to the rule</h3>
 <ul>
-<li>Add a couple of filters for a few specific conditions.  </li>
+<li>Add a filter so the rule only applies to stations on Allington Street.</li>
 </ul>
 <h3 id="step-8-add-an-action-to-the-rule">Step 8: Add an action to the rule</h3>
 <ul>
-<li>Add an action to send an email to the shipping department.</li>
+<li>Add an action to send an email to the operations team.</li>
 </ul>
 <hr>
 <h2 id="clean-up-resources">Clean up resources</h2>
