@@ -25,7 +25,9 @@ Before working with data in Fabric, you need to create a workspace.
 
 ## Step 2: Create an Activator
 
-In this lab, you'll use the Activator in Fabric to create triggers based on data changes. Fabric's Activator conveniently provides a sample dataset that you can use to explore the Activator's capabilities. You'll use this sample data to analyze some real-time data streaming and create a trigger to send an email out when a condition is met.
+In this scenario, you're a data analyst for a shared bicycle service. You're responsible for monitoring bicycle stations across all available streets. Riders need both bicycles to hire and empty docks where they can return bicycles.
+
+You want to create an alert that emails the operations team when a station on *Allington Street* has no empty docks, so the team can redistribute bicycles. For this lab, you'll send notifications to yourself rather than to an operations team.
 
 !!! note
     - The Activator sample process generates some random data in the background.
@@ -46,139 +48,150 @@ Create an Activator in the workspace you created:
     !!! abstract ""
         ![Screenshot of the Activator Home screen.](../img/11-activator-home-screen.png)
 
-    !!! tip "On a real production environment, you would use your own data. However, for this lab, you use the sample data provided by Activator." 
+2. Select the dropdown beside the current Activator name in the upper-left corner
 
-2. Select the **Try sample** tile to populate your activator with sample data.
-
-    - By default, the Activator is created with the name `Activator YYYY-MM-DD hh:mm:ss`
-    - Since you may have multiple activators in your workspace, you should change the default name to a more descriptive one.
-
-3. Select the pulldown besides the current Activator name on the upper left-hand corner
-
-    - Change the name to: `Contoso Shipping Activator`
+    - Change the name to: `Bikes Management Activator`
 
     !!! abstract ""
-        ![Screenshot of the Activator home screen.](../img/11-activator-reflex-home-screen.png)
+        ![Screenshot of the renamed Activator.](../img/11-activator-reflex-home-screen.png)
 
-!!! success "Our Activator project is now created and we can start navigating through its objects, properties and rules."
+3. Select **Try sample** and follow the guided prompts to enable the sample data.
+
+    !!! tip "In a real production environment, you would connect your own data. However, for this lab, you use the sample data provided by Activator."
+
+!!! success "Your Activator is now populated with sample objects, properties and rules."
 
 ## Step 3: Get familiar with the Activator home screen
 
 Let's explore the eventstream data this sample is built on.
 
-1. In the **Explorer** pane, scroll down and select the **Package delivery events** stream.
+1. In the **Explorer** pane, scroll down and select the **Bicycle readings** stream.
 
-    These events show the real-time status of packages that are in the process of being delivered.
-
-    !!! abstract ""
-        ![Screenshot of the Event details live table.](../img/11-activator-event-details.png)
+    These events show real-time readings from bicycle stations, also called *bikepoints*, across all available streets, including the numbers of bicycles and empty docks.
 
 2. Review the data in the **Event details** live table. Each data point contains information about incoming events. You might have to scroll to see it all.
 
-    The **Explorer** pane displays objects that use data from eventstreams. These objects have properties from which rules can be created. In this example, **Package** is the object created from the **Package delivery events** eventstream.
+    Find the following fields, which you'll use later in the lab:
 
-3. In the **Explorer** pane, under the **Temperature** property, select the rule **Too hot for medicine**.
-
-4. In the **Definition** pane, review how the rule works. In the **Monitor** section, the **Temperature** property is selected as attribute being monitored. The temperature values come from the Temperature column in the **Event details** table that we saw earlier in the eventstream. 
+    | Field | Meaning |
+    | --- | --- |
+    | **BikepointID** | Unique identifier for a bicycle station. Multiple readings can belong to the same station. |
+    | **No_Bikes** | Number of bicycles available at the station. |
+    | **No_Empty_Docks** | Number of empty docks available for returning bicycles. |
+    | **Street** | Street where the station is located. |
 
     !!! abstract ""
-        ![Screenshot of the temperature rule.](../img/11-activator-temperature-rule.png) 
+        ![Screenshot of bicycle station event details.](../img/11-activator-event-details.png)
 
-5. In the **Condition** section, you see the rule condition to monitor temperatures that are higher than 20 degrees Celsius.
+3. In the **Explorer** pane, select the **Station readings** object.
 
-6. In the **Property filter** section, you see a customized filter that ensures our rule applies only to packages containing medicine. In the eventstream table, the rule looks at the column named **SpecialCare**, here represented as the property *Special care contents*. In the *Special care contents* property, some of the packages have a value of Medicine.
+    - Notice that its events are grouped by **BikepointID**.
+    - Objects use this identifier to associate incoming readings with the correct station, and expose properties that rules can monitor.
 
-7. Lastly, we have the **Action** section. Our rule is set to send a Teams message if the condition is met. You can also set it to send an email instead.
+4. Under **No_Empty_Docks**, select the sample rule **No empty docks (Email)** or the corresponding Teams rule.
 
-8. Select the action type that you prefer, verify that you are the recipient, and then select **Send me a test action**.
+5. In the **Definition** pane, review how the rule works:
+
+    - **Monitor** uses the **No_Empty_Docks** property from the incoming readings.
+    - **Condition** checks whether the number of empty docks **Is less than** `1`.
+    - **Property filter** shows any filters configured for the selected rule. The underlying sample contains stations across all available streets.
+    - **Action** sends an email or Teams message, depending on the selected rule.
+
+    !!! note "**No_Empty_Docks** less than `1` means there is nowhere to return a bicycle. **No_Bikes** less than `1` means there are no bicycles to hire. These are different operational problems."
+
+    !!! abstract ""
+        ![Screenshot of the sample no-empty-docks rule.](../img/11-activator-temperature-rule.png)
+
+6. Select the action type that you prefer, verify that you are the recipient, and then select **Send me a test action**.
 
     - **Note:** In this lab environment, test messages are not delivered because the lab user accounts do not have email inboxes.
     - Sending the test action is sufficient to confirm that the Activator is configured correctly.
 
 ## Step 4: Create an object
 
-In a real world scenario, there might not be a need to create a new object for this eventstream since the Activator sample already includes an object called *Package*. But for this lab, we create a new object to demonstrate how to create one. 
+The sample already includes station objects. For this lab, you'll create a separate object called *Bicycle stations* to practice assigning an identifier and selecting properties.
 
-Let's create a new object called *Redmond Packages*.
-
-1. Select the **Package delivery events** eventstream, and then select **New object** on the ribbon.
+1. Select the **Bicycle readings** stream, and then select **New object** on the ribbon.
 
 1. In the **Build object** pane to the right, enter the following values:
-    - **Object name**: `Redmond Packages`
-    - **Unique Identifier**: **PackageId**
-    - **Properties**: **City**, **ColdChainType**, **SpecialCare**, **Temperature**
+    - **Object name**: `Bicycle stations`
+    - **Unique Identifier**: **BikepointID**
+    - **Properties**: **No_Bikes**, **No_Empty_Docks**, **Street**
+
+    !!! abstract ""
+        ![Screenshot of the Bicycle stations Build object pane.](../img/11-activator-build-object.png)
 
 1. Select **Create**.
 
-    !!! abstract ""
-        ![Screenshot of the Activator Build object pane.](../img/11-activator-build-object.png)
-
-In the **Explorer** pane, a new object called **Redmond Packages** has been added.
+In the **Explorer** pane, a new object called **Bicycle stations** has been added, containing readings for stations across all available streets. You'll apply a street filter in the rule.
 
 ## Step 5: Create a rule
 
-Let's review what you want your rule to do:
+Your rule should send an email when a station on **Allington Street** has **no empty docks**. You'll monitor the dock count, then add a property filter so that readings from other streets don't trigger the alert.
 
-- You want to create an alert rule that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold. The ideal temperature should be below 20 degrees.
+1. Select the **No_Empty_Docks** property within the *Bicycle stations* object and select **New rule** on the ribbon.
 
-Since the Package object already contains a similar rule, you'll create one specifically for the packages shipped to the city of Redmond.
-
-1. Select the **Temperature** property within the *Redmond Packages* object and select the **New Rule** button on the ribbon, if not already selected.
-
-2. In the **Create rule** pane, enter the following values:
-    - **Condition**: Increases above
-    - **Value**: `20`
+2. In the rule's **Definition** pane, enter the following values:
+    - **Monitor**: **No_Empty_Docks**, without summarization
+    - **Condition**: **Numeric state** > **Is less than**
+    - **Value**: `1`
     - **Occurrence**: Every time the condition is met
-    - **Action**: Send me an email
+    - **Action**: Send email
 
-3. Select **Create**.
+    !!! tip "If a **Create rule** pane appears first, enter the condition and email action there, then select **Create** (not **Create and Start**) to open the full definition."
 
-    !!! success "A new rule is created with the default name of *Temperature alert*."
-    
-4. Change the name to ***Medicine temp out of range*** by selecting the pencil icon next to the rule's name in the middle pane.
+3. Select **Save** (or **Create**, if shown).
 
-    !!! abstract ""
-        ![Screenshot of the Activator new rule.](../img/11-activator-new-rule.png)
-
-## Step 6: Add filters to the rule
-
-So far you've defined the property and condition you want the rule to fire on, but that still doesn't include all the parameters you need. You still need to make sure that the trigger only fires for the *city* of **Redmond** and for the *special care* type of **Medicine**.
-
-Let's go ahead and add a couple of filters for those conditions.  
-
-1. In the **Definition** pane, expand the **Property filter** section.
-
-2. In the **Filter 1** box, set the attribute to **City**, set the operation to **Is equal to**, and select **Redmond** as the value.
-
-3. Select **Add filter**, then add a new filter with the **SpecialCare** attribute, set it to **Is equal to** and enter **Medicine** as the value.
-
-4. Let's add one more filter just to make sure that the medicine is refrigerated.
-
-    - Select the **Add filter** button
-    - Set the **ColdChainType** attribute to **Is equal to** and enter **Refrigerated** as the value.
+4. Change the name to ***Allington Street - no empty docks*** by selecting the pencil icon next to the rule's name in the middle pane.
 
     !!! abstract ""
-        ![Screenshot of the Activator rule with filters set.](../img/11-activator-rule-filters.png)
+        ![Screenshot of the new no-empty-docks rule.](../img/11-activator-new-rule.png)
+
+    !!! info "**Is less than** checks each reading's current state. Unlike **Decreases below**, it doesn't require a previous reading above the threshold."
+
+## Step 6: Add a filter to the rule
+
+So far you've defined the property and condition you want the rule to fire on, but the rule still applies to every street. You need to make sure it only fires for stations on **Allington Street**.
+
+1. In the **Definition** pane, expand the **Property filter** section and select **Add filter** if needed.
+
+2. Set **Attribute** to **Street**, **Operation** to **Is equal to**, and **Value** to `Allington Street`.
+
+    - Use the value exactly as it appears in the incoming readings.
+    - No other filter is needed: the street filter picks the stations, and the condition detects the lack of empty docks. Both must be true for the rule to fire.
+
+    !!! abstract ""
+        ![Screenshot of the Allington Street rule filter.](../img/11-activator-rule-filters.png)
 
 ## Step 7: Add an action to the rule
 
-You're almost there! You just need to define what action you want to take when the trigger fires. In this case, you want to send an email to the shipping department.
+You're almost there! You just need to define what action you want to take when the rule fires. In this case, you want to send an email to the operations team.
 
-5. In the **Action** section, enter the following values:
-    - **Type**: Email
-    - **To**: Your current user account should be selected by default, which should be fine for this lab.
-    - **Subject**: *Redmond Medical Package outside acceptable temperature range*
-    - **Headline**: *Temperature too high*
-    - **Context**: Select the *Temperature* property from the checkbox list.
+1. In the **Action** section, enter the following values:
+    - **Select action**: Send email
+    - **To**: Your current user account only.
+    - **Subject**: *Allington Street bicycle station has no empty docks*
+    - **Headline**: *Redistribute bicycles to free up docks*
+    - **Message**: *A station on Allington Street has no empty docks for bicycle returns. Please check the station and arrange redistribution.*
+    - **Context**: Select **Street**, **No_Empty_Docks** and **No_Bikes**. Include **BikepointID** if it is available in the list, so the operations team can identify the station.
 
     !!! abstract ""
-        ![Screenshot of the Activator define action.](../img/11-activator-define-action.png)
+        ![Screenshot of the bicycle station email action.](../img/11-activator-define-action.png)
 
-6. Select **Save and start**.
+2. Select **Save**, then **Send me a test action**.
 
-    You have now created and started a rule in your Activator. The rule should trigger several times every hour.
+3. Select **Save and start**, or **Start** on the ribbon if the changes are already saved.
 
-7. Once you have verified that the rule works, you can turn it off using the **Stop** button on the ribbon.
+    You have now started your rule. It fires for each incoming reading where **No_Empty_Docks** is less than `1` and **Street** is **Allington Street**, so repeated qualifying readings can produce repeated alerts.
+
+4. Select the rule's **History** tab to see any live activations.
+
+    - If no qualifying readings arrive during the lab, the rule might not fire. That's expected - don't remove the filter or change the condition just to force an alert.
+
+5. When you've finished observing the rule, select **Stop** on the ribbon.
+
+!!! tip "Optional extension"
+    Create a second rule on **No_Bikes** with **Is less than** `1` and the same street filter. Give it a distinct name and a message asking the operations team to replenish bicycles. This monitors bicycle availability rather than return capacity. Stop the rule when you're finished.
 
 ---
 

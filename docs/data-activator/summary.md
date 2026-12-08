@@ -1,6 +1,6 @@
 # Use Activator in Fabric
 
-Activator in Microsoft Fabric takes action based on what’s happening in your data. An Activator lets you monitor your data and create triggers to react to your data changes.
+Activator in Microsoft Fabric takes action based on what's happening in your data. An Activator lets you monitor your data and create rules to react to your data changes.
 
 This lab takes approximately **30** minutes to complete.
 
@@ -10,7 +10,7 @@ This lab takes approximately **30** minutes to complete.
 
 ## Scenario
 
-In this scenario, you’re a data analyst for a company that sells and ships a range of products. You’re responsible for the data of all shipments and sales to the city of Redmond. You want to create an alert rule that monitors the packages that are out for delivery. One category of products you ship is medical prescriptions that need to be refrigerated at a particular temperature during transit. You want to create an alert that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold. The ideal temperature should be between 33 degrees and 41 degrees. Since the Activator events already contain a similar trigger, you create one specifically for the packages shipped to the city of Redmond. 
+In this scenario, you're a data analyst for a shared bicycle service. You're responsible for monitoring bicycle stations across all available streets. Riders need both bicycles to hire and empty docks where they can return bicycles. You want to create an alert that emails the operations team when a station on Allington Street has no empty docks, so the team can redistribute bicycles. The Activator sample already contains similar rules, so you'll explore a sample rule, then create your own object and a street-specific alert.
 
 ## Overview
 
@@ -28,23 +28,23 @@ In this scenario, you’re a data analyst for a company that sells and ships a r
 
 ### Step 4: Get familiar with the Activator home screen
 
-- Explore the eventstream data this sample is built on.
+- Explore the bicycle station readings this sample is built on, and review a sample rule.
 
 ### Step 5: Create an object
 
-- Create a new object called *Redmond Packages*.
+- Create a new object called *Bicycle stations*.
 
 ### Step 6: Create a rule
 
-- Create an alert rule that sends an email to the shipping department if the temperature of a package containing a prescription is higher or lower than a certain threshold.
+- Create an alert rule that fires when a bicycle station has no empty docks.
 
-### Step 7: Add filters to the rule
+### Step 7: Add a filter to the rule
 
-- Add a couple of filters for a few specific conditions.  
+- Add a filter so the rule only applies to stations on Allington Street.
 
 ### Step 8: Add an action to the rule
 
-- Add an action to send an email to the shipping department.
+- Add an action to send an email to the operations team.
 
 ---
 
