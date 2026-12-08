@@ -61,7 +61,7 @@ nav:
       - Summary: implement-cicd/summary.md
 
 not_in_nav: |
-  index.md
+  /index.md
   run-locally.md
   clean-up.md
   medallion-lakehouse/instructions-full.md
